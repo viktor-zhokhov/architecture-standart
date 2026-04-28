@@ -1,0 +1,78 @@
+<mxfile host="app.diagrams.net" agent="Claude">
+  <diagram name="C4 Context" id="t4ctx">
+    <mxGraphModel dx="1938" dy="1298" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1" value="C4 Context — Передача актуальных ставок в кол-центры (расширение MVP)" vertex="1">
+          <mxGeometry height="40" width="1060" x="320" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_bank" parent="1" style="rounded=0;fillColor=#E8F5E9;strokeColor=none;fontColor=#2E7D32;fontSize=14;fontStyle=1;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10" value="Контур банка «Стандарт»" vertex="1">
+          <mxGeometry height="850" width="1240" x="220" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_ext" parent="1" style="rounded=0;fillColor=#F3E5F5;strokeColor=none;fontColor=#6A1B9A;fontSize=12;fontStyle=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8" value="Внешние системы" vertex="1">
+          <mxGeometry height="850" width="180" x="1480" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a_back" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12" value="Сотрудник&#xa;бэк-офиса депозитов" vertex="1">
+          <mxGeometry height="80" width="60" x="100" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="a_cc" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12" value="Оператор&#xa;кол-центра банка" vertex="1">
+          <mxGeometry height="80" width="60" x="100" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="a_partner" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12" value="Оператор&#xa;партнёрского&#xa;кол-центра" vertex="1">
+          <mxGeometry height="80" width="60" x="100" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="abs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#6C6C6C;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle" value="&lt;b&gt;АБС&lt;/b&gt;&lt;br/&gt;Delphi + Oracle&lt;br/&gt;&lt;i&gt;единый источник&lt;br/&gt;ставок&lt;/i&gt;" vertex="1">
+          <mxGeometry height="120" width="240" x="280" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="dep_svc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0B4884;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle" value="&lt;b&gt;Сервис депозитов&lt;/b&gt;&lt;br/&gt;&lt;i&gt;расширяется в Task4:&lt;br/&gt;– GET /rates (REST)&lt;br/&gt;– SFTP-экспорт CSV (cron, 1×/сутки)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="160" width="320" x="700" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="sftp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0B4884;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle" value="&lt;b&gt;SFTP-сервер банка&lt;/b&gt;&lt;br/&gt;&lt;i&gt;новый компонент в DMZ;&lt;br/&gt;файл rates_YYYY-MM-DD.csv;&lt;br/&gt;партнёр забирает по ключу&lt;/i&gt;" vertex="1">
+          <mxGeometry height="140" width="280" x="1040" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="cc_bank" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D19540;strokeColor=#E65100;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle" value="&lt;b&gt;Система кол-центра банка&lt;/b&gt;&lt;br/&gt;React + Java Spring + PostgreSQL&lt;br/&gt;&lt;i&gt;новый виджет «Актуальные ставки»&lt;br/&gt;в UI оператора&lt;/i&gt;" vertex="1">
+          <mxGeometry height="120" width="240" x="280" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="abs_adapter" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#6C6C6C;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle" value="&lt;b&gt;Адаптер АБС&lt;/b&gt;&lt;br/&gt;&lt;i&gt;из MVP / Task3:&lt;br/&gt;кэш ставок, изоляция АБС&lt;/i&gt;" vertex="1">
+          <mxGeometry height="120" width="320" x="700" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="partner_sys" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#BA68C8;strokeColor=#6A1B9A;fontColor=#FFFFFF;fontSize=12;align=center;verticalAlign=middle" value="&lt;b&gt;Система партнёрского&lt;br/&gt;кол-центра&lt;/b&gt;&lt;br/&gt;&lt;i&gt;внешняя; импорт CSV&lt;br/&gt;по своему расписанию&lt;/i&gt;" vertex="1">
+          <mxGeometry height="190" width="140" x="1500" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="a_back" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=classic;startArrow=classic" target="abs" value="ввод и обновление&#xa;ставок (Delphi-клиент)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="abs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=classic;startArrow=classic" target="abs_adapter" value="чтение ставок&#xa;через адаптер&#xa;(существует с MVP)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="abs_adapter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=classic" target="dep_svc" value="синхронизация&#xa;реплики ставок">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="a_cc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=classic;startArrow=classic" target="cc_bank" value="HTTPS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="cc_bank" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=classic" target="dep_svc" value="GET /rates (REST/HTTPS)&#xa;при открытии экрана&#xa;консультации">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="dep_svc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;endArrow=classic" target="sftp" value="SFTP write&#xa;CSV-файл со ставками&#xa;(cron, 1×/сутки)">
+          <mxGeometry relative="1" x="-0.3143" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="sftp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.01;entryY=0.319;entryDx=0;entryDy=0;endArrow=classic;entryPerimeter=0;" target="partner_sys" value="SFTP read&#xa;по своему расписанию&#xa;(SSH-ключ)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="a_partner" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;endArrow=classic;startArrow=classic;" value="консультация&#xa;по актуальной ставке">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="1500" y="820" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#999999;fontColor=#000000;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8" value="&lt;b&gt;Условные обозначения&lt;/b&gt;&lt;br/&gt;Синий — компоненты, появляющиеся / расширяемые в Task4&lt;br/&gt;Оранжевый — существующая система банка, в которой добавляются точки интеграции&lt;br/&gt;Серый — существующая система банка (используется как есть)&lt;br/&gt;Фиолетовый — внешняя система партнёра" vertex="1">
+          <mxGeometry height="100" width="570" x="220" y="890" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
